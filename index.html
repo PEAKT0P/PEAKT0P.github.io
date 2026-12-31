@@ -1,244 +1,157 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101216">
-  <meta name="description" content="PEAKT0P RadioFoundry — experimental firmware, source patches, releases and web tools for TYT MD-UV390 radios.">
-  <title>PEAKT0P — RadioFoundry</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0d0f12;--panel:#15191f;--panel2:#1b2129;--line:#2a323d;--text:#f4f6f8;--muted:#a6b0bd;--orange:#ff8a24;--orange2:#ffb15c;--green:#73d69a;--blue:#8ebdff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#342011 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{height:76px;border-bottom:1px solid #ffffff12;background:#0d0f12c9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
-    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.1em}
-    .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--orange2),#e65d12);display:grid;place-items:center;color:#15110d;font-size:21px;box-shadow:0 6px 24px #ff8a2433}
-    .navlinks{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}.navright{display:flex;gap:10px;align-items:center}
-    .lang,.menu{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 11px;cursor:pointer;font:inherit}.menu{display:none}
-    .hero{padding:82px 0 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-    h1{font-size:clamp(48px,7vw,78px);line-height:.98;letter-spacing:-.055em;margin:20px 0 16px}
-    h1 span{color:var(--orange)}.lead{color:var(--muted);font-size:18px;max-width:620px;margin:0 0 28px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:12px;font-weight:750;border:1px solid var(--line);transition:.2s}
-    .btn:hover{transform:translateY(-2px);border-color:#ffffff55}.primary{background:var(--orange);color:#17120d;border-color:var(--orange)}.primary:hover{background:var(--orange2)}
-    .hero-card{background:linear-gradient(145deg,#202832,#14181e 70%);border:1px solid #ffffff18;border-radius:22px;padding:25px;box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
-    .hero-card:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ff8a242b;border-radius:50%;right:-100px;top:-105px;box-shadow:0 0 0 24px #ff8a2408,0 0 0 48px #ff8a2405}
-    .card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
-    .status{color:#ffd39e;background:#ff8a2418;border:1px solid #ff8a2455;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}
-    .build{font-size:38px;font-weight:850;letter-spacing:-.04em;margin:20px 0 2px;overflow-wrap:anywhere}.build-meta{color:var(--muted);font-size:13px}
-    .build-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.mini{background:#ffffff08;border:1px solid #ffffff10;border-radius:12px;padding:12px}.mini b{display:block;font-size:14px}.mini small{color:var(--muted)}
-    .section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
-    h2{font-size:clamp(27px,4vw,36px);letter-spacing:-.035em;margin:0}.section-head p{margin:5px 0 0;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px;min-height:190px;display:flex;flex-direction:column;transition:.2s}
-    .tile:hover{transform:translateY(-3px);border-color:#ff8a2477}.icon{width:42px;height:42px;border-radius:12px;background:#ff8a2419;color:var(--orange2);display:grid;place-items:center;font-size:20px;margin-bottom:17px}
-    .tile h3{margin:0 0 7px;font-size:18px}.tile p{margin:0 0 18px;color:var(--muted);font-size:14px;flex:1}.tile .more{color:var(--orange2);font-size:13px;font-weight:800}
-    .release{background:linear-gradient(110deg,#1d242c,#14181e);border:1px solid #ffffff18;border-radius:18px;padding:23px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
-    .release h3{margin:8px 0 4px;font-size:24px;overflow-wrap:anywhere}.release p{margin:0;color:var(--muted);font-size:14px}.release-actions{display:flex;gap:9px;flex-wrap:wrap}
-    .variants{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{font-size:12px;color:#d7dee6;background:#ffffff0b;border:1px solid #ffffff16;border-radius:99px;padding:5px 9px}
-    .notice{font-size:12px;color:var(--muted);margin-top:13px}.notice a{color:var(--orange2);text-decoration:underline}
-    .compat{display:grid;grid-template-columns:1fr 1fr;gap:14px}.compatbox{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}.compatbox h3{margin:0 0 8px}.compatbox p{margin:0;color:var(--muted);font-size:14px}
-    footer{margin-top:44px;border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:var(--text)}
-    .loading{color:var(--muted)}.error{color:#ffbd8a}.hidden{display:none}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:58px}.grid{grid-template-columns:1fr 1fr}.navlinks{display:none}.menu{display:inline-block}.release{grid-template-columns:1fr}.release-actions{justify-content:flex-start}}
-    @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}header{height:66px}.hero{padding-top:45px;gap:28px}.grid,.compat{grid-template-columns:1fr}.section{padding:35px 0}.section-head{display:block}.build{font-size:32px}.actions .btn{width:100%}.release-actions .btn{flex:1}.brand{font-size:14px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PEAKT0P — firmware for MD-UV380 / MD-UV390 / RT3S</title>
+<meta name="description" content="Spectrum analyzer and digital modes firmware for TYT MD-UV390 Plus 10W, MD-UV380/390 5W and Retevis RT3S.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark light;--bg:#071a22;--card:#0d2731;--line:#1f4654;--tx:#eaf6f4;--mu:#93b4ba;--am:#ffad2f;--cy:#4fe3d0}
+@media(prefers-color-scheme:light){:root{--bg:#eef5f4;--card:#fff;--line:#c4dad9;--tx:#09232c;--mu:#476a72;--am:#f59a0b;--cy:#00796d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-wrap:break-word}
+html[data-l=en] ru,html[data-l=ru] en{display:none}
+a{color:var(--cy)}.w{max-width:1100px;margin:auto;padding:0 max(18px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+nav{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;height:60px}nav a{color:var(--tx);text-decoration:none}
+nav b{font:800 17px Unbounded,sans-serif;color:var(--am);margin-right:auto}
+button,.btn{font:600 15px "Golos Text",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.p,button[aria-pressed=true]{background:var(--am);border-color:var(--am);color:#1b1000}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(28px,5.5vw,54px);font-weight:800;margin:44px 0 12px;max-width:17em}h2{font-size:clamp(21px,3.5vw,32px);margin:64px 0 16px}h3{font-size:17px;margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.radio{background:#02090c;border:6px solid #16333d;border-radius:18px;padding:10px;color:#eaf6f4}
+canvas{width:100%;height:clamp(220px,34vw,340px);display:block}
+.radio output{display:block;font-weight:600;color:#4fe3d0;min-height:3.2em}.radio .row{margin:6px 0 0}.radio button{background:#0d2731;color:#eaf6f4;border-color:#1f4654}.radio button[aria-pressed=true]{background:#ffad2f;color:#1b1000}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.c p{margin:0}
+.hot{border:2px solid var(--am)}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+kbd{font:600 13px system-ui;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 7px;background:var(--card);white-space:nowrap}
+img{width:100%;border-radius:10px;border:1px solid var(--line)}figure{margin:0}figcaption{color:var(--mu);font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 calc(32px + env(safe-area-inset-bottom));color:var(--mu)}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="mark">⌁</span><span>PEAKT0P</span></a>
-    <nav class="navlinks"><a href="#firmware" data-i18n="navFirmware">Firmware</a><a href="#tools" data-i18n="navTools">Tools</a><a href="#source" data-i18n="navSource">Source</a><a href="#releases" data-i18n="navReleases">Releases</a></nav>
-    <div class="navright"><button class="lang" id="langBtn" aria-label="Switch language">RU</button><a class="btn primary" style="padding:8px 12px;font-size:13px" href="https://github.com/PEAKT0P" target="_blank" rel="noopener">GitHub ↗</a></div>
-  </div>
-</header>
-<main>
-  <section class="wrap hero">
-    <div>
-      <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">INDEPENDENT RADIO FIRMWARE</span></div>
-      <h1>Radio<span>Foundry</span></h1>
-      <p class="lead" data-i18n="lead">Experimental firmware development, hardware-focused fixes and open tools for the TYT MD-UV390 family.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/PEAKT0P/MD-UV390-firmware/releases" target="_blank" rel="noopener"><span data-i18n="download">Download firmware</span> ↗</a>
-        <a class="btn" href="https://peakt0p.github.io/dm32-web-cps-flasher/flash/" target="_blank" rel="noopener">⌁ <span data-i18n="openFlasher">Open Web Flasher</span></a>
-      </div>
-    </div>
-    <aside class="hero-card" aria-live="polite">
-      <div class="card-top"><span data-i18n="latestBuild">LATEST PRE-RELEASE</span><span class="status" id="releaseBadge">PRE-RELEASE</span></div>
-      <div class="build" id="releaseTag">Loading…</div>
-      <div class="build-meta" id="releaseDate">Checking GitHub Releases API</div>
-      <div class="build-grid">
-        <div class="mini"><b id="commitValue">—</b><small data-i18n="commit">Commit</small></div>
-        <div class="mini"><b id="assetCount">—</b><small data-i18n="assets">Release assets</small></div>
-      </div>
-      <div class="notice" id="releaseStatus" data-i18n="apiLoading">Fetching the newest pre-release directly from GitHub…</div>
-    </aside>
-  </section>
+<header><nav class="w"><b>PEAKT0P</b>
+<a href="#spectrum"><en>Spectrum</en><ru>Спектр</ru></a>
+<a href="#models">5W / 10W</a>
+<a href="#features"><en>Features</en><ru>Функции</ru></a>
+<a href="#flash"><en>Install</en><ru>Прошивка</ru></a>
+<button id="lb" aria-label="Language / Язык">RU</button></nav></header>
+<main class="w">
+<h1><en>A spectrum analyzer and digital modes in your handheld</en><ru>Спектроанализатор и цифровые режимы в вашей рации</ru></h1>
+<p><en>Experimental firmware for TYT MD-UV390 Plus 10W, MD-UV380 / MD-UV390 5W and Retevis RT3S.</en><ru>Экспериментальная прошивка для TYT MD-UV390 Plus 10W, MD-UV380 / MD-UV390 5W и Retevis RT3S.</ru></p>
+<div class="row"><a class="btn p" href="#release"><en>Download firmware</en><ru>Скачать прошивку</ru></a><a class="btn" href="https://peakt0p.github.io/dm32-web-cps-flasher/flash/">Web Flasher</a><a class="btn" href="https://peakt0p.github.io/dm32-web-cps-flasher/codeplug/">Web CPS</a></div>
 
-  <section class="wrap section" id="firmware">
-    <div class="section-head"><div><h2 data-i18n="firmwareTitle">Firmware project</h2><p data-i18n="firmwareSub">The radio, the target hardware and the engineering work.</p></div></div>
-    <div class="grid">
-      <a class="tile" href="https://github.com/PEAKT0P/PEAKT0P-PEAKTOP-TYT-MD-UV390-PLUS-10W-NO-GPS-P25-FIX" target="_blank" rel="noopener"><div class="icon">◉</div><h3 data-i18n="docsTitle">Firmware overview</h3><p data-i18n="docsText">Features, supported hardware, installation notes and project status for the MD-UV390 Plus 10W No GPS.</p><span class="more" data-i18n="readDocs">Read documentation ↗</span></a>
-      <a class="tile" href="https://github.com/PEAKT0P/MD-UV390-firmware" target="_blank" rel="noopener"><div class="icon">⌘</div><h3 data-i18n="sourceTitle">Source & patches</h3><p data-i18n="sourceText">Firmware source tree, patch series, development history and technical changes.</p><span class="more" data-i18n="browseSource">Browse source ↗</span></a>
-      <a class="tile" href="https://github.com/PEAKT0P/MD-UV390-firmware/releases" target="_blank" rel="noopener"><div class="icon">⇩</div><h3 data-i18n="releaseTitle">Builds & releases</h3><p data-i18n="releaseText">Published firmware images, pre-releases, manifests and release notes.</p><span class="more" data-i18n="allReleases">View all releases ↗</span></a>
-    </div>
-  </section>
+<div class="radio"><canvas id="cv" aria-label="Spectrum demo"></canvas><output id="st"></output>
+<div class="row"><button id="bv"></button><button id="bt" aria-pressed="false"></button></div>
+<small><en>Browser simulation, not live radio reception.</en><ru>Это симуляция в браузере, а не приём из эфира.</ru></small></div>
 
-  <section class="wrap section" id="tools">
-    <div class="section-head"><div><h2 data-i18n="toolsTitle">Web tools</h2><p data-i18n="toolsSub">Flash and manage your radio from the browser.</p></div></div>
-    <div class="grid">
-      <a class="tile" href="https://peakt0p.github.io/dm32-web-cps-flasher/flash/" target="_blank" rel="noopener"><div class="icon">⚡</div><h3>Web Flasher</h3><p data-i18n="flasherText">PEAKT0P's web-based firmware flashing interface.</p><span class="more" data-i18n="launchFlasher">Launch flasher ↗</span></a>
-      <a class="tile" href="https://peakt0p.github.io/dm32-web-cps-flasher/codeplug/" target="_blank" rel="noopener"><div class="icon">▤</div><h3>CPS</h3><p data-i18n="cpsText">Open the web CPS / codeplug editor and related tools.</p><span class="more" data-i18n="openCps">Open CPS ↗</span></a>
-      <a class="tile" href="https://github.com/PEAKT0P/dm32-web-cps-flasher" target="_blank" rel="noopener"><div class="icon">⌘</div><h3 data-i18n="webSourceTitle">Flasher & CPS source</h3><p data-i18n="webSourceText">Source code for the independently maintained web flasher and CPS port.</p><span class="more" data-i18n="viewRepo">View repository ↗</span></a>
-    </div>
-  </section>
+<h2 id="spectrum"><en>Spectrum: V1, V2 and Turbo</en><ru>Спектр: V1, V2 и турбо</ru></h2>
+<p><en>Live graph, waterfall, frequency marker, adjustable range, squelch threshold, FM listening and digital signal identification. TX is disabled while the Spectrum is open.</en><ru>Живой график, водопад, маркер частоты, настраиваемый диапазон, порог шумоподавителя, прослушивание FM и определение цифрового сигнала. Пока открыт спектр, передача заблокирована.</ru></p>
+<div class="g">
+<div class="c hot"><h3>V1 · <kbd><en>hold</en><ru>долго</ru> #</kbd></h3><p><en>Voice filter “keep all”: cuts buzzers, alarms, tones and data bursts.</en><ru>Голосовой фильтр «слушать всё»: отсекает пищалки, сирены, тоны и пакеты данных.</ru></p></div>
+<div class="c hot"><h3>V2 · <kbd><en>hold</en><ru>долго</ru> # ×2</kbd></h3><p><en>Fast scan: everything V1 does, and also leaves an open channel after 2.5 s without speech. A third long press turns the filter off.</en><ru>Быстрый скан: всё, что делает V1, плюс уходит с открытого канала, если 2,5 с нет речи. Третье долгое нажатие выключает фильтр.</ru></p></div>
+<div class="c hot"><h3><en>Turbo</en><ru>Турбо</ru> · <kbd><en>hold</en><ru>долго</ru> 4</kbd></h3><p><en>New. Confirms a caught signal faster (8 ms reads instead of 25 ms) and shows a running arrow. Shown on screen as “Fast on”. Off after power-up.</en><ru>Новинка. Быстрее подтверждает пойманный сигнал (замеры по 8 мс вместо 25 мс), на экране бежит стрелка. В рации подписано «Fast on». После включения рации выключен.</ru></p></div>
+</div>
+<p><en>After you turn the knob, the marker stays put for 2 seconds even if another signal is caught.</en><ru>Если покрутить энкодер, маркер 2 секунды остаётся на месте, даже когда пойман другой сигнал.</ru></p>
+<h3><en>Spectrum keys</en><ru>Кнопки в спектре</ru></h3>
+<div class="t"><table id="keys"></table></div>
 
-  <section class="wrap section" id="releases">
-    <div class="section-head"><div><h2 data-i18n="releaseSection">Latest release</h2><p data-i18n="releaseSectionSub">Automatically discovered from the GitHub Releases API.</p></div></div>
-    <div class="release">
-      <div>
-        <div class="eyebrow"><span class="dot"></span><span data-i18n="liveGithub">LIVE FROM GITHUB</span></div>
-        <h3 id="releaseName">Loading latest pre-release…</h3>
-        <p id="releaseDescription" data-i18n="releaseDescription">Release information will appear here when the GitHub API responds.</p>
-        <div class="variants" id="assetLinks"><span class="chip">5W / 10W · Clean / Debug</span></div>
-      </div>
-      <div class="release-actions">
-        <a class="btn primary" id="releaseDownload" href="https://github.com/PEAKT0P/MD-UV390-firmware/releases" target="_blank" rel="noopener"><span data-i18n="downloadRelease">Open release</span> ↗</a>
-        <a class="btn" href="https://github.com/PEAKT0P/MD-UV390-firmware/releases" target="_blank" rel="noopener"><span data-i18n="releaseArchive">Release archive</span> ↗</a>
-      </div>
-    </div>
-    <p class="notice" data-i18n="apiNote">The page checks GitHub when opened. GitHub Pages does not need a rebuild for new release numbers to appear. Browser/CDN caching may delay updates briefly.</p>
-  </section>
+<h2><en>Screenshots</en><ru>Скриншоты</ru></h2>
+<div class="shots" id="shots"></div>
 
-  <section class="wrap section">
-    <div class="section-head"><div><h2 data-i18n="hardwareTitle">Hardware & validation</h2><p data-i18n="hardwareSub">Compatibility matters. Always confirm your exact radio variant.</p></div></div>
-    <div class="compat">
-      <div class="compatbox"><h3 data-i18n="targetTitle">Primary target</h3><p data-i18n="targetText">TYT MD-UV390 Plus 10W, no GPS. Confirm the radio label and hardware revision before flashing.</p></div>
-      <div class="compatbox"><h3 data-i18n="testTitle">Testing & status</h3><p data-i18n="testText">Experimental builds can contain features with different validation levels. Read the release notes and project documentation before installation.</p></div>
-    </div>
-  </section>
+<h2 id="models">5W <en>or</en><ru>или</ru> 10W?</h2>
+<div class="g">
+<div class="c"><h3>10W</h3><p><b>TYT MD-UV390 Plus</b> (No GPS — <en>main development target</en><ru>основная модель разработки</ru>).<br><en>File name contains</en><ru>В имени файла есть</ru> <b>10w</b>. <en>P25 / NXDN use the HR_C6000 FM copy path.</en><ru>P25 / NXDN работают через тракт FM Copy в HR_C6000.</ru></p></div>
+<div class="c"><h3>5W</h3><p><b>Retevis RT3S, TYT MD-UV380 / MD-UV390</b>.<br><en>In the web flasher choose</en><ru>В веб-флешере выбирайте</ru> <b>390 5w</b>.</p></div>
+</div>
+<p class="c hot"><en>Check the label or box before flashing. PA control and backlight pins differ between 5W and 10W boards, so the wrong image can cause hardware problems.</en><ru>Перед прошивкой проверьте этикетку или коробку. Управление усилителем и подсветкой на платах 5W и 10W идёт через разные выводы: неверный файл может привести к проблемам с железом.</ru></p>
+
+<h2 id="features"><en>Features</en><ru>Возможности</ru></h2>
+<div class="g" id="feat"></div>
+
+<h2 id="flash"><en>How to install</en><ru>Как прошить</ru></h2>
+<ol>
+<li><en>Back up your codeplug and keep the original firmware for your exact model.</en><ru>Сохраните кодплаг и оригинальную прошивку именно для вашей модели.</ru></li>
+<li><en>Download the image and its JSON manifest for your power version.</en><ru>Скачайте файл прошивки и JSON-манифест для своей мощности.</ru></li>
+<li><en>Enter DFU: hold PTT and SK1 while switching on.</en><ru>Войдите в DFU: зажмите PTT и SK1 и включите рацию.</ru></li>
+<li><en>Open the</en><ru>Откройте</ru> <a href="https://peakt0p.github.io/dm32-web-cps-flasher/flash/">Web Flasher</a>, <en>choose 5W or 10W and flash.</en><ru>выберите 5W или 10W и прошейте.</ru></li>
+</ol>
+
+<h2 id="release"><en>Latest release</en><ru>Последний релиз</ru></h2>
+<div class="c"><h3 id="tag">GitHub Releases</h3><div class="row" id="assets"></div><a href="https://github.com/PEAKT0P/MD-UV390-firmware/releases"><en>All releases</en><ru>Все релизы</ru></a></div>
 </main>
-<footer><div class="wrap foot"><div><strong>PEAKT0P · RadioFoundry</strong><br><span data-i18n="footerLine">Independent firmware development and open tools.</span></div><div><a href="https://github.com/PEAKT0P" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/PEAKT0P/MD-UV390-firmware/issues" target="_blank" rel="noopener">Issues</a> · <a href="https://github.com/PEAKT0P/MD-UV390-firmware/releases" target="_blank" rel="noopener">Releases</a></div></div></footer>
-
+<footer class="w"><p><en>Based on work by</en><ru>Основано на работе</ru> <a href="https://github.com/donttellmeimcute/MD-UV390-firmware">donttellmeimcute</a> <en>and</en><ru>и</ru> <a href="https://github.com/RadioFoundry/RadioFoundry">RadioFoundry</a>. GPL-3.0-or-later.</p>
+<p><a href="https://github.com/PEAKT0P/MD-UV390-firmware"><en>Source code</en><ru>Исходники</ru></a> · <a href="https://github.com/PEAKT0P/PEAKT0P-PEAKTOP-TYT-MD-UV390-PLUS-10W-NO-GPS-P25-FIX"><en>Documentation</en><ru>Описание</ru></a> · <a href="https://github.com/PEAKT0P/MD-UV390-firmware/issues">Issues</a> · <a href="https://github.com/PEAKT0P/dm32-web-cps-flasher"><en>Flasher source</en><ru>Код флешера</ru></a></p></footer>
 <script>
-(() => {
-  const OWNER = "PEAKT0P";
-  const REPO = "MD-UV390-firmware";
-  const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100&sort=created&direction=desc`;
-  const RELEASES = `https://github.com/${OWNER}/${REPO}/releases`;
-  const $ = id => document.getElementById(id);
-  const translations = {
-    en: {
-      navFirmware:"Firmware",navTools:"Tools",navSource:"Source",navReleases:"Releases",eyebrow:"INDEPENDENT RADIO FIRMWARE",
-      lead:"Experimental firmware development, hardware-focused fixes and open tools for the TYT MD-UV390 family.",
-      download:"Download firmware",openFlasher:"Open Web Flasher",latestBuild:"LATEST PRE-RELEASE",commit:"Commit",assets:"Release assets",
-      apiLoading:"Fetching the newest pre-release directly from GitHub…",firmwareTitle:"Firmware project",firmwareSub:"The radio, the target hardware and the engineering work.",
-      docsTitle:"Firmware overview",docsText:"Features, supported hardware, installation notes and project status for the MD-UV390 Plus 10W No GPS.",readDocs:"Read documentation ↗",
-      sourceTitle:"Source & patches",sourceText:"Firmware source tree, patch series, development history and technical changes.",browseSource:"Browse source ↗",
-      releaseTitle:"Builds & releases",releaseText:"Published firmware images, pre-releases, manifests and release notes.",allReleases:"View all releases ↗",
-      toolsTitle:"Web tools",toolsSub:"Flash and manage your radio from the browser.",flasherText:"PEAKT0P's web-based firmware flashing interface.",launchFlasher:"Launch flasher ↗",
-      cpsText:"Open the web CPS / codeplug editor and related tools.",openCps:"Open CPS ↗",webSourceTitle:"Flasher & CPS source",webSourceText:"Source code for the independently maintained web flasher and CPS port.",viewRepo:"View repository ↗",
-      releaseSection:"Latest release",releaseSectionSub:"Automatically discovered from the GitHub Releases API.",liveGithub:"LIVE FROM GITHUB",
-      releaseDescription:"Release information will appear here when the GitHub API responds.",downloadRelease:"Open release",releaseArchive:"Release archive",
-      apiNote:"The page checks GitHub when opened. GitHub Pages does not need a rebuild for new release numbers to appear. Browser/CDN caching may delay updates briefly.",
-      hardwareTitle:"Hardware & validation",hardwareSub:"Compatibility matters. Always confirm your exact radio variant.",targetTitle:"Primary target",
-      targetText:"TYT MD-UV390 Plus 10W, no GPS. Confirm the radio label and hardware revision before flashing.",testTitle:"Testing & status",
-      testText:"Experimental builds can contain features with different validation levels. Read the release notes and project documentation before installation.",
-      footerLine:"Independent firmware development and open tools.",apiError:"Could not load release data from GitHub. Use the release archive link."
-    },
-    ru: {
-      navFirmware:"Прошивка",navTools:"Инструменты",navSource:"Исходники",navReleases:"Релизы",eyebrow:"НЕЗАВИСИМАЯ РАЗРАБОТКА ПРОШИВОК",
-      lead:"Экспериментальная разработка прошивок, аппаратные исправления и открытые инструменты для семейства TYT MD-UV390.",
-      download:"Скачать прошивку",openFlasher:"Открыть флешер",latestBuild:"ПОСЛЕДНИЙ PRE-RELEASE",commit:"Коммит",assets:"Файлы релиза",
-      apiLoading:"Получаем последний предварительный релиз напрямую с GitHub…",firmwareTitle:"Проект прошивки",firmwareSub:"Рация, целевое оборудование и инженерная работа.",
-      docsTitle:"Описание прошивки",docsText:"Возможности, поддерживаемое оборудование, установка и статус проекта MD-UV390 Plus 10W без GPS.",readDocs:"Документация ↗",
-      sourceTitle:"Исходники и патчи",sourceText:"Исходный код прошивки, серия патчей, история разработки и технические изменения.",browseSource:"Открыть исходники ↗",
-      releaseTitle:"Сборки и релизы",releaseText:"Опубликованные образы прошивок, предварительные релизы, манифесты и заметки.",allReleases:"Все релизы ↗",
-      toolsTitle:"Веб-инструменты",toolsSub:"Прошивайте и настраивайте рацию прямо в браузере.",flasherText:"Веб-интерфейс прошивки от PEAKT0P.",launchFlasher:"Запустить флешер ↗",
-      cpsText:"Веб-CPS, редактор кодплагов и связанные инструменты.",openCps:"Открыть CPS ↗",webSourceTitle:"Исходники флешера и CPS",webSourceText:"Код самостоятельно поддерживаемого порта веб-флешера и CPS.",viewRepo:"Открыть репозиторий ↗",
-      releaseSection:"Последний релиз",releaseSectionSub:"Автоматически определяется через GitHub Releases API.",liveGithub:"ДАННЫЕ GITHUB",
-      releaseDescription:"Информация о релизе появится после ответа GitHub API.",downloadRelease:"Открыть релиз",releaseArchive:"Архив релизов",
-      apiNote:"При открытии страницы она проверяет GitHub. Пересобирать GitHub Pages для обновления номера релиза не нужно. Кэш браузера или CDN может ненадолго задержать обновление.",
-      hardwareTitle:"Оборудование и проверка",hardwareSub:"Совместимость важна. Всегда проверяйте точную модификацию рации.",targetTitle:"Основная цель",
-      targetText:"TYT MD-UV390 Plus 10W без GPS. Перед прошивкой проверьте маркировку рации и ревизию платы.",testTitle:"Тестирование и статус",
-      testText:"Экспериментальные сборки могут содержать функции с разным уровнем проверки. Перед установкой прочитайте описание релиза и документацию.",
-      footerLine:"Независимая разработка прошивок и открытые инструменты.",apiError:"Не удалось получить данные релиза с GitHub. Воспользуйтесь архивом релизов."
-    }
-  };
-  let lang = localStorage.getItem("peaktop-lang") || "en";
-  function setLang(next) {
-    lang = next; localStorage.setItem("peaktop-lang", lang);
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.dataset.i18n;
-      if (translations[lang][key]) el.textContent = translations[lang][key];
-    });
-    $("langBtn").textContent = lang === "en" ? "RU" : "EN";
-  }
-  $("langBtn").addEventListener("click", () => setLang(lang === "en" ? "ru" : "en"));
-  setLang(lang);
+const $=id=>document.getElementById(id),T=(e,r)=>`<en>${e}</en><ru>${r}</ru>`;
+let lang="en",voice=0,turbo=false;
+$("keys").innerHTML=[
+["Encoder","Move marker, scroll at edges","Двигать маркер, на краях листать диапазон"],
+["▲ / ▼","Shift range by 1/8 (hold: 1/2)","Сдвиг диапазона на 1/8 (долго: 1/2)"],
+["1 / 7","Grid step up / down","Шаг сетки больше / меньше"],
+["2 / 8","More / fewer scan points","Больше / меньше точек"],
+["3 / 9","Range presets","Пресеты диапазонов"],
+["4","Dwell time 3 / 5 / 8 / 12 / 20 ms","Время настройки 3 / 5 / 8 / 12 / 20 мс"],
+["4 ⏱","Turbo (Fast) on / off","Турбо (Fast) вкл / выкл"],
+["5","Set start and end frequency","Задать начальную и конечную частоту"],
+["6 · 6 ⏱","12.5 / 25 kHz · identify signal","12,5 / 25 кГц · определить сигнал"],
+["0 · 0 ⏱","Listen on / off · clear bans and skips","Прослушивание · сбросить баны и пропуски"],
+["* / #","Squelch threshold up / down","Порог шумоподавителя выше / ниже"],
+["# ⏱","Voice filter: off → V1 → V2","Голосовой фильтр: выкл → V1 → V2"],
+["7 ⏱","Manual CTCSS / DCS search","Ручной поиск CTCSS / DCS"],
+["OK / PTT","Send frequency to VFO","Передать частоту в VFO"],
+["OK ⏱","Marker to signal peak","Маркер на пик сигнала"],
+["SK1 ⏱","Listen to marker while held","Слушать маркер, пока держите"],
+["SK2 · SK2 ⏱","Skip · ban a signal","Пропустить · забанить сигнал"],
+["Back","Cancel or exit","Отмена или выход"]
+].map(k=>`<tr><th><kbd>${k[0]}</kbd></th><td>${T(k[1],k[2])}</td></tr>`).join("")+`<tr><td colspan="2">⏱ = ${T("long press","долгое нажатие")}</td></tr>`;
+$("feat").innerHTML=[
+["Digital modes","Цифровые режимы","DMR, P25, NXDN, YSF; D-STAR and M17 experimental. The Spectrum also identifies dPMR (RX only).","DMR, P25, NXDN, YSF; D-STAR и M17 экспериментальные. Спектр также определяет dPMR (только приём)."],
+["AUTO mode","Режим AUTO","Detects the digital mode and follows supported trunked systems, receive only.","Сам определяет цифровой режим и следует за поддерживаемыми транковыми системами, только приём."],
+["P25 simulcast","P25 simulcast","Experimental echo compensation. Not yet verified on real networks.","Экспериментальная компенсация эха. На реальных сетях ещё не проверена."],
+["CTCSS / DCS","CTCSS / DCS","Fast tone search with its own analyzer screen.","Быстрый поиск субтонов с отдельным экраном."],
+["Master power","Master power","Settings → Talk & listen. Sets power for channels in Default mode. Quick (∗) → 1 steps through levels.","Settings → Talk & listen. Мощность для каналов в режиме Default. Quick (∗) → 1 переключает уровни."],
+["Scanning and tools","Сканирование и утилиты","Scan across all RX bands, Frequency Scan, Morse, satellite tracking.","Скан всех диапазонов приёма, Frequency Scan, морзянка, спутники."],
+["Calibration fix","Исправление калибровки","AT1846S tuning fix from RadioFoundry #1166.","Исправление настройки AT1846S из RadioFoundry #1166."]
+].map(f=>`<div class="c"><h3>${T(f[0],f[1])}</h3><p>${T(f[2],f[3])}</p></div>`).join("");
+const IMG="https://raw.githubusercontent.com/PEAKT0P/PEAKT0P-PEAKTOP-TYT-MD-UV390-PLUS-10W-NO-GPS-P25-FIX/HEAD/img/";
+$("shots").innerHTML=["CSS Wait 1/5s","DCS D245N","CSS Wait 2/5s"].map((c,i)=>`<figure><a href="${IMG+(i+1)}.jpg"><img src="${IMG+(i+1)}.jpg" alt="${c}" loading="lazy"></a><figcaption>${c}</figcaption></figure>`).join("");
 
-  const safeDate = value => {
-    if (!value) return "—";
-    const d = new Date(value);
-    return Number.isNaN(d.getTime()) ? value : new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-GB", {year:"numeric",month:"short",day:"numeric"}).format(d);
-  };
-  const shortHashFromTag = tag => {
-    const m = String(tag || "").match(/[0-9a-f]{7,40}/i);
-    return m ? m[0].slice(0,7) : "See tag";
-  };
-  function addAssetLinks(assets) {
-    const host = $("assetLinks"); host.replaceChildren();
-    if (!assets || !assets.length) {
-      const s = document.createElement("span"); s.className = "chip"; s.textContent = "No attached assets"; host.append(s); return;
-    }
-    assets.forEach(asset => {
-      const a = document.createElement("a"); a.className = "chip"; a.href = asset.browser_download_url;
-      a.target = "_blank"; a.rel = "noopener"; a.textContent = asset.name; host.append(a);
-    });
-  }
-  async function loadRelease() {
-    try {
-      const response = await fetch(API, {headers:{"Accept":"application/vnd.github+json"}, cache:"no-store"});
-      if (!response.ok) throw new Error(`GitHub API HTTP ${response.status}`);
-      const releases = await response.json();
-      const release = releases.filter(r => !r.draft && r.published_at).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
-      if (!release) throw new Error("No published releases found");
-      const tag = release.tag_name || "Untitled release";
-      $("releaseTag").textContent = tag;
-      $("releaseName").textContent = release.name || tag;
-      $("releaseDate").textContent = `${release.prerelease ? "Pre-release" : "Release"} · ${safeDate(release.published_at)}`;
-      $("releaseBadge").textContent = release.prerelease ? "PRE-RELEASE" : "RELEASE";
-      $("assetCount").textContent = String((release.assets || []).length);
-      $("commitValue").textContent = shortHashFromTag(tag);
-      try {
-        const commitResponse = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${encodeURIComponent(tag)}`, {
-          headers: {"Accept":"application/vnd.github+json"}, cache:"no-store"
-        });
-        if (commitResponse.ok) {
-          const commitData = await commitResponse.json();
-          if (commitData.sha) $("commitValue").textContent = commitData.sha.slice(0, 7);
-        }
-      } catch (_) { /* Keep the tag-derived short identifier as a fallback. */ }
-      $("releaseDownload").href = release.html_url || RELEASES;
-      $("releaseDescription").textContent = (release.body || "").replace(/[#>*`]/g," ").replace(/\s+/g," ").trim().slice(0,240) || "Open the release page for build notes and downloads.";
-      $("releaseStatus").textContent = `Updated from GitHub · ${safeDate(new Date().toISOString())}`;
-      addAssetLinks(release.assets || []);
-    } catch (error) {
-      $("releaseTag").textContent = "Release unavailable";
-      $("releaseDate").textContent = "GitHub API could not be reached";
-      $("releaseName").textContent = "Browse firmware releases";
-      $("releaseDescription").textContent = translations[lang].apiError;
-      $("releaseStatus").textContent = translations[lang].apiError;
-      $("releaseStatus").classList.add("error");
-      $("releaseDownload").href = RELEASES;
-      $("commitValue").textContent = "—";
-      $("assetCount").textContent = "—";
-      addAssetLinks([]);
-    }
-  }
-  loadRelease();
-})();
+// Demo
+const cv=$("cv"),x=cv.getContext("2d"),W=240,H=170;cv.width=W;cv.height=H;
+const fall=document.createElement("canvas");fall.width=W;fall.height=80;const f=fall.getContext("2d");
+const sig=[{p:50,en:"voice",ru:"голос",k:0},{p:125,en:"buzzer",ru:"пищалка",k:1},{p:195,en:"bare carrier",ru:"пустая несущая",k:2}];
+let pos=0,hold=0,cur=null,n=0;
+const skip=s=>s.k==1&&voice>0||s.k==2&&voice==2;
+function say(){const L=lang=="ru";
+$("bv").textContent=(L?"Фильтр: ":"Filter: ")+(voice?"V"+voice:L?"выкл":"off");$("bv").setAttribute("aria-pressed",voice>0);
+$("bt").textContent=(L?"Турбо: ":"Turbo: ")+(turbo?(L?"вкл":"on"):(L?"выкл":"off"));$("bt").setAttribute("aria-pressed",turbo);
+$("st").textContent=!cur?(L?"Сканирование…":"Scanning…"):(skip(cur)?(L?"Отсеяно: ":"Rejected: "):(L?"Слушаем: ":"Listening: "))+cur[lang]}
+function draw(){n++;
+if(hold>0){if(!--hold){cur=null;say()}}else{const a=pos;pos+=turbo?6:2;const s=sig.find(s=>s.p>=a&&s.p<pos);if(s){cur=s;hold=skip(s)?15:90;say()}pos%=W}
+x.fillStyle="#02090c";x.fillRect(0,0,W,H);f.drawImage(fall,0,1);
+for(let i=0;i<W;i+=2){let v=5+Math.random()*7;for(const s of sig){const d=Math.abs(i-s.p);if(d<9)v+=(70-d*7)*(s.k?1:.6+.4*Math.sin(n/7))}
+x.fillStyle="#4fe3d0";x.fillRect(i,80-v,1.5,v);f.fillStyle=`hsl(${210-v*2.4} 90% ${8+v*.7}%)`;f.fillRect(i,0,2,1)}
+x.drawImage(fall,0,90);
+x.fillStyle=cur?(skip(cur)?"#ff4fd8":"#69f08a"):"#ffad2f";x.fillRect(cur?cur.p:pos,0,1,86);
+if(turbo){x.fillStyle="#ffad2f";x.font="bold 10px sans-serif";x.fillText("▶▶",(n*5)%W,10)}}
+$("bv").onclick=()=>{voice=(voice+1)%3;say()};
+$("bt").onclick=()=>{turbo=!turbo;say()};
+function setLang(l){lang=l;document.documentElement.lang=document.documentElement.dataset.l=l;$("lb").textContent=l=="en"?"RU":"EN";try{localStorage.setItem("peaktop-lang",l)}catch(e){}say()}
+$("lb").onclick=()=>setLang(lang=="en"?"ru":"en");
+let saved;try{saved=localStorage.getItem("peaktop-lang")}catch(e){}
+setLang(saved||(navigator.language.startsWith("ru")?"ru":"en"));
+draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!document.hidden)draw()},50);
+
+fetch("https://api.github.com/repos/PEAKT0P/MD-UV390-firmware/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+const r=list.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
+$("tag").textContent=`${r.tag_name} · ${r.published_at.slice(0,10)}${r.prerelease?" · pre-release":""}`;
+for(const a of r.assets){const l=document.createElement("a");l.className="btn";l.href=a.browser_download_url;l.textContent=a.name;$("assets").append(l)}
+}).catch(()=>{});
 </script>
 </body>
 </html>
