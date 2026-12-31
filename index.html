@@ -202,7 +202,7 @@
       const response = await fetch(API, {headers:{"Accept":"application/vnd.github+json"}, cache:"no-store"});
       if (!response.ok) throw new Error(`GitHub API HTTP ${response.status}`);
       const releases = await response.json();
-      const release = releases.find(r => !r.draft);
+      const release = releases.filter(r => !r.draft).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
       if (!release) throw new Error("No published releases found");
       const tag = release.tag_name || "Untitled release";
       $("releaseTag").textContent = tag;
