@@ -124,7 +124,7 @@
 (() => {
   const OWNER = "PEAKT0P";
   const REPO = "MD-UV390-firmware";
-  const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=30`;
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100&sort=created&direction=desc`;
   const RELEASES = `https://github.com/${OWNER}/${REPO}/releases`;
   const $ = id => document.getElementById(id);
   const translations = {
@@ -202,7 +202,7 @@
       const response = await fetch(API, {headers:{"Accept":"application/vnd.github+json"}, cache:"no-store"});
       if (!response.ok) throw new Error(`GitHub API HTTP ${response.status}`);
       const releases = await response.json();
-      const release = releases.filter(r => !r.draft).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
+      const release = releases.filter(r => !r.draft && r.published_at).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
       if (!release) throw new Error("No published releases found");
       const tag = release.tag_name || "Untitled release";
       $("releaseTag").textContent = tag;
