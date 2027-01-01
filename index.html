@@ -27,7 +27,7 @@ h1{font-size:clamp(30px,5.2vw,58px);font-weight:800;margin:0 0 20px;letter-spaci
 .ht{position:relative;width:100%;max-width:440px;margin:auto;padding:24px 20px 18px;border-radius:26px 26px 44px 44px;background:linear-gradient(150deg,#31444c,#10191d 45%,#070c0f);color:#c5d6da;box-shadow:inset 0 1px 0 #ffffff40,0 40px 80px -20px #000a}
 .ant,.knob{position:absolute;bottom:100%;background:repeating-linear-gradient(90deg,#0b1114 0 3px,#2b3b42 3px 6px)}.ant{left:34px;width:24px;height:58px;border-radius:12px 12px 0 0}.knob{right:44px;width:52px;height:24px;border-radius:6px 6px 0 0}
 .radio{background:#02090c;border:5px solid #000;border-radius:12px;padding:8px;color:#eaf6f4;box-shadow:0 0 36px #4fe3d033}
-canvas{width:100%;aspect-ratio:240/170;display:block}.radio output{display:block;font-weight:600;color:#4fe3d0;min-height:3.3em;line-height:1.5;padding-top:4px}
+canvas{width:100%;aspect-ratio:4/3;display:block}.radio output{display:block;font-weight:600;color:#4fe3d0;min-height:3.3em;line-height:1.5;padding-top:4px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.keys button{background:#1b2a31;color:#eefaf7;border-color:#3b525c;border-bottom-width:4px;padding:10px 6px}.keys button[aria-pressed=true]{background:#ffad2f;color:#1b1000;border-color:#ffad2f}
 .grille{height:38px;margin:0 40px 10px;background:repeating-linear-gradient(#000 0 4px,transparent 4px 9px);border-radius:12px}.ht small{display:block;text-align:center}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
@@ -42,6 +42,11 @@ ol{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}ol li{counter
 footer{margin-top:88px;border-top:1px solid var(--line);padding-top:24px;padding-bottom:calc(32px + env(safe-area-inset-bottom));color:var(--mu)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:84px;padding-top:36px}.hero .row .btn{flex:1 1 44%;text-align:center}h2{margin-top:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.knob{animation:turn 2s linear infinite}@keyframes turn{to{background-position:12px 0}}
+h1{background:linear-gradient(100deg,var(--tx) 40%,var(--am) 50%,var(--tx) 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.c{transition:transform .2s,box-shadow .2s}@media(hover:hover){.c:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px var(--cy)}}
+@supports(animation-timeline:view()){.c,ol li,figure{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes up{from{opacity:0;translate:0 30px}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -59,7 +64,7 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding-top:24px;padding
 </div>
 <div class="ht"><div class="ant"></div><div class="knob"></div>
 <div class="radio"><canvas id="cv" aria-label="Spectrum demo"></canvas><output id="st"></output></div>
-<div class="keys"><button id="bv"></button><button id="bt" aria-pressed="false"></button></div>
+<div class="keys"><button id="bm"></button><button id="bs"></button><button id="bv"></button><button id="bt" aria-pressed="false"></button></div>
 <div class="grille"></div>
 <small><en>Browser simulation, not live radio reception.</en><ru>Это симуляция в браузере, а не приём из эфира.</ru></small></div></section>
 
@@ -71,6 +76,10 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding-top:24px;padding
 <div class="c hot"><h3><en>Turbo</en><ru>Турбо</ru> · <kbd><en>hold</en><ru>долго</ru> 4</kbd></h3><p><en>New. Confirms a caught signal faster (8 ms reads instead of 25 ms) and shows a running arrow. Shown on screen as “Fast on”. Off after power-up.</en><ru>Новинка. Быстрее подтверждает пойманный сигнал (замеры по 8 мс вместо 25 мс), на экране бежит стрелка. В рации подписано «Fast on». После включения рации выключен.</ru></p></div>
 </div>
 <p><en>After you turn the knob, the marker stays put for 2 seconds even if another signal is caught.</en><ru>Если покрутить энкодер, маркер 2 секунды остаётся на месте, даже когда пойман другой сигнал.</ru></p>
+<div class="c hot"><h3><en>Tip for noisy places: short</en><ru>Совет при помехах: коротко</ru> <kbd>#</kbd></h3><p><en>Each press lowers the squelch threshold. Bring it down close to the noise floor, just below the weak signals you want. In my very noisy environment two presses are usually enough.</en><ru>Каждое нажатие опускает порог шумоподавителя. Подведите его поближе к уровню шума, под нужные слабые сигналы. В моей очень скверной по помехам обстановке обычно хватает двух нажатий, и работает классно.</ru></p></div>
+<h3><en>Subtones: CTCSS / DCS</en><ru>Субтоны: CTCSS / DCS</ru></h3>
+<div class="g"><div class="c"><h3><en>In the Spectrum: automatic</en><ru>В спектре: сам</ru></h3><p><en>After 5 s of FM audio it looks for the tone. High DCS codes need a longer transmission.</en><ru>После 5 с приёма FM сам ищет тон. Для старших кодов DCS нужна передача подлиннее.</ru></p></div>
+<div class="c"><h3><en>Hold 7: waiting scanner</en><ru>Долгое 7: ждущий сканер</ru></h3><p><en>If the other side goes quiet, it waits and carries on searching when the signal returns.</en><ru>Если корреспондент замолчал, сканер ждёт и продолжает подбор, когда сигнал появится снова.</ru></p></div></div>
 <h3><en>Spectrum keys</en><ru>Кнопки в спектре</ru></h3>
 <div class="t"><table id="keys"></table></div>
 
@@ -126,40 +135,63 @@ $("keys").innerHTML=[
 $("feat").innerHTML=[
 ["Digital modes","Цифровые режимы","DMR, P25, NXDN, YSF; D-STAR and M17 experimental. The Spectrum also identifies dPMR (RX only).","DMR, P25, NXDN, YSF; D-STAR и M17 экспериментальные. Спектр также определяет dPMR (только приём)."],
 ["AUTO mode","Режим AUTO","Detects the digital mode and follows supported trunked systems, receive only.","Сам определяет цифровой режим и следует за поддерживаемыми транковыми системами, только приём."],
-["P25 simulcast","P25 simulcast","Experimental echo compensation. Not yet verified on real networks.","Экспериментальная компенсация эха. На реальных сетях ещё не проверена."],
-["CTCSS / DCS","CTCSS / DCS","Fast tone search with its own analyzer screen.","Быстрый поиск субтонов с отдельным экраном."],
-["Master power","Master power","Settings → Talk & listen. Sets power for channels in Default mode. Quick (∗) → 1 steps through levels.","Settings → Talk & listen. Мощность для каналов в режиме Default. Quick (∗) → 1 переключает уровни."],
+["Backlight fixed","Подсветка исправлена","10W: brightness is now smooth and the screen no longer goes dark at low levels.","10W: яркость регулируется плавно, на низких уровнях экран больше не гаснет."],
+["CTCSS / DCS","CTCSS / DCS","Automatic search in the Spectrum and a waiting scanner on hold 7.","Автопоиск в спектре и ждущий сканер на долгом 7."],
+["Power Radio's","Power Radio's","Settings → Talk & listen. Power for channels set to Radio's. Quick (∗) → 1 steps through levels.","Settings → Talk & listen. Мощность для каналов с Power: Radio's. Quick (∗) → 1 переключает уровни."],
 ["Scanning and tools","Сканирование и утилиты","Scan across all RX bands, Frequency Scan, Morse, satellite tracking.","Скан всех диапазонов приёма, Frequency Scan, морзянка, спутники."],
-["Calibration fix","Исправление калибровки","AT1846S tuning fix from RadioFoundry #1166.","Исправление настройки AT1846S из RadioFoundry #1166."]
+["P25 receive on 10W","Приём P25 на 10W",`Some radios, mine included, could not receive P25. I took part in the fix, thanks to <a href="https://github.com/Trunkmaan">Trunkmaan</a>: <a href="https://github.com/RadioFoundry/RadioFoundry/pull/1747">RadioFoundry #1747</a> (merged).`,`У части раций, включая мою, не работал приём P25. Я участвовал в исправлении, спасибо <a href="https://github.com/Trunkmaan">Trunkmaan</a>: <a href="https://github.com/RadioFoundry/RadioFoundry/pull/1747">RadioFoundry #1747</a> (принят).`]
 ].map(f=>`<div class="c"><h3>${T(f[0],f[1])}</h3><p>${T(f[2],f[3])}</p></div>`).join("");
 const IMG="https://raw.githubusercontent.com/PEAKT0P/PEAKT0P-PEAKTOP-TYT-MD-UV390-PLUS-10W-NO-GPS-P25-FIX/HEAD/img/";
 $("shots").innerHTML=["CSS Wait 1/5s","DCS D245N","CSS Wait 2/5s"].map((c,i)=>`<figure><a href="${IMG+(i+1)}.jpg"><img src="${IMG+(i+1)}.jpg" alt="${c}" loading="lazy"></a><figcaption>${c}</figcaption></figure>`).join("");
 
-// Demo
-const cv=$("cv"),x=cv.getContext("2d"),W=240,H=170;cv.width=W;cv.height=H;
-const fall=document.createElement("canvas");fall.width=W;fall.height=80;const f=fall.getContext("2d");
-const sig=[{p:50,en:"voice",ru:"голос",k:0},{p:125,en:"buzzer",ru:"пищалка",k:1},{p:195,en:"bare carrier",ru:"пустая несущая",k:2}];
-let pos=0,hold=0,cur=null,n=0;
+// Demo: the radio screen, Spectrum and VFO
+const cv=$("cv"),x=cv.getContext("2d");cv.width=480;cv.height=360;x.scale(2,2);
+const fall=document.createElement("canvas");fall.width=240;fall.height=46;const f=fall.getContext("2d");
+const sig=[{p:52,db:-72,k:0,en:"voice",ru:"голос"},{p:112,db:-88,k:1,en:"buzzer",ru:"пищалка"},{p:158,db:-107,k:0,en:"weak voice",ru:"слабый голос"},{p:205,db:-80,k:2,en:"bare carrier",ru:"пустая несущая"}];
+let pos=0,hold=0,cur=null,n=0,sq=-94,vfo=false,heard=0,search=false;
 const skip=s=>s.k==1&&voice>0||s.k==2&&voice==2;
-function say(){const L=lang=="ru";
-$("bv").textContent=(L?"Фильтр: ":"Filter: ")+(voice?"V"+voice:L?"выкл":"off");$("bv").setAttribute("aria-pressed",voice>0);
-$("bt").textContent=(L?"Турбо: ":"Turbo: ")+(turbo?(L?"вкл":"on"):(L?"выкл":"off"));$("bt").setAttribute("aria-pressed",turbo);
-$("st").textContent=!cur?(L?"Сканирование…":"Scanning…"):(skip(cur)?(L?"Отсеяно: ":"Rejected: "):(L?"Слушаем: ":"Listening: "))+cur[lang]}
-function draw(){n++;
-if(hold>0){if(!--hold){cur=null;say()}}else{const a=pos;pos+=turbo?6:2;const s=sig.find(s=>s.p>=a&&s.p<pos);if(s){cur=s;hold=skip(s)?15:90;say()}pos%=W}
-x.fillStyle="#02090c";x.fillRect(0,0,W,H);f.drawImage(fall,0,1);
-for(let i=0;i<W;i+=2){let v=5+Math.random()*7;for(const s of sig){const d=Math.abs(i-s.p);if(d<9)v+=(70-d*7)*(s.k?1:.6+.4*Math.sin(n/7))}
-x.fillStyle="#4fe3d0";x.fillRect(i,80-v,1.5,v);f.fillStyle=`hsl(${210-v*2.4} 90% ${8+v*.7}%)`;f.fillRect(i,0,2,1)}
-x.drawImage(fall,0,90);
-x.fillStyle=cur?(skip(cur)?"#ff4fd8":"#69f08a"):"#ffad2f";x.fillRect(cur?cur.p:pos,0,1,86);
-if(turbo){x.fillStyle="#ffad2f";x.font="bold 10px sans-serif";x.fillText("▶▶",(n*5)%W,10)}}
-$("bv").onclick=()=>{voice=(voice+1)%3;say()};
-$("bt").onclick=()=>{turbo=!turbo;say()};
+const talks=()=>n%160<110; // the other side talks, then pauses
+const txt=(t,a,b,c,s=10)=>{x.fillStyle=c;x.font=`bold ${s}px monospace`;x.fillText(t,a,b)};
+const mhz=p=>(433.075+p*.0105).toFixed(5);
+function say(){const L=lang=="ru",set=(id,t,on)=>{$(id).textContent=t;$(id).setAttribute("aria-pressed",!!on)};
+set("bm",vfo?(L?"Режим: VFO":"Mode: VFO"):(L?"Режим: спектр":"Mode: Spectrum"));
+set("bs",vfo?(L?"7 долго: поиск тона":"Hold 7: tone search"):`# ${L?"порог":"squelch"} ${sq}`,search&&vfo);
+set("bv",(L?"Фильтр: ":"Filter: ")+(voice?"V"+voice:L?"выкл":"off"),voice);
+set("bt",(L?"Турбо: ":"Turbo: ")+(turbo?(L?"вкл":"on"):(L?"выкл":"off")),turbo);
+$("bv").disabled=$("bt").disabled=vfo;
+const t=vfo?(search?(talks()?(L?"Ищу субтон…":"Searching the tone…"):(L?"Тишина: жду сигнал":"Silence: waiting for the signal")):(L?"Обычный режим: приём FM":"Normal mode: FM receive")):!cur?(L?"Сканирование…":"Scanning…"):(skip(cur)?(L?"Отсеяно: ":"Rejected: "):(L?"Слушаем: ":"Listening: "))+cur[lang];
+if($("st").textContent!=t)$("st").textContent=t}
+function spectrum(){
+if(cur&&(cur.db<sq||skip(cur)&&!hold))cur=null;
+if(hold>0){if(!--hold)cur=null}else{const a=pos;pos+=turbo?7:3;const s=sig.find(s=>s.p>=a&&s.p<pos&&s.db>=sq);if(s){cur=s;heard=0;hold=skip(s)?15:110}pos%=240}
+if(cur&&!skip(cur))heard++;
+const y=db=>112-(db+130)*1.1;
+f.drawImage(fall,0,1);
+for(let i=0;i<240;i+=2){let db=-124+Math.random()*7;for(const s of sig){const d=Math.abs(i-s.p);if(d<7&&(s.k||talks()))db=Math.max(db,s.db-d*d)}
+x.fillStyle=db>=sq?"#ff5a4f":"#4fe3d0";x.fillRect(i,y(db),1.5,114-y(db));f.fillStyle=`hsl(225 95% ${Math.max(12,(db+130)*1.3)}%)`;f.fillRect(i,0,2,1)}
+x.fillStyle="#fff8";for(let i=0;i<240;i+=6)x.fillRect(i,y(sq),3,1);
+x.fillStyle=cur?(skip(cur)?"#ff4fd8":"#69f08a"):"#ffad2f";x.fillRect(cur?cur.p:pos,34,1,80);
+txt(`${mhz(cur?cur.p:pos)} ${cur?cur.db:-122}`,4,14,"#69f08a",13);txt(`12.50k W SQ${sq} ${turbo?"Fast":"3ms"} ${voice?"V"+voice:""}`,4,28,"#fff",9);
+txt("433.075      2.52M    435.600",4,125,"#fff",9);
+txt(!cur||skip(cur)?"":heard<100?`CSS: Wait ${Math.floor(heard/20)+1}/5s`:"CSS: 88.5 Hz",4,136,"#ffad2f");
+x.drawImage(fall,0,0,240,46,0,140,240,40);if(turbo)txt("▶▶",(n*6)%240,44,"#ffad2f")}
+function normal(){const on=talks(),lv=on?16+Math.floor(Math.random()*4):2;
+txt("FM  VFO A",8,16,"#ffad2f",11);txt("▮▮▮",205,16,"#ffad2f");txt("433.07500",14,66,"#fff",36);txt("12.5 kHz · Radio's",14,84,"#ffad2f",11);
+for(let i=0;i<22;i++){x.fillStyle=i<lv?(i>16?"#ff5a4f":"#ffad2f"):"#2a1c08";x.fillRect(12+i*10,96,7,14)}
+txt(on?"RX":"—",14,130,on?"#69f08a":"#777",13);
+if(search){if(on)heard++;x.strokeStyle="#ffad2f";x.strokeRect(10,138,220,36);const found=heard>80;
+txt("CTCSS / DCS",18,152,"#ffad2f");txt(found?"FOUND 88.5 Hz":on?"Search "+["67.0","77.0","88.5","100.0","D023N","D245N"][(n>>3)%6]:"Wait signal…",18,167,found?"#69f08a":"#fff",12)}}
+let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+function draw(){n++;x.fillStyle="#000509";x.fillRect(0,0,240,180);vfo?normal():spectrum();say()}
+$("bm").onclick=()=>{vfo=!vfo;heard=0;cur=null;search=false;draw()};
+$("bs").onclick=()=>{if(vfo){search=!search;heard=0}else sq=sq>-110?sq-9:-94;draw()};
+$("bv").onclick=()=>{voice=(voice+1)%3;draw()};
+$("bt").onclick=()=>{turbo=!turbo;draw()};
 function setLang(l){lang=l;document.documentElement.lang=document.documentElement.dataset.l=l;$("lb").textContent=l=="en"?"RU":"EN";try{localStorage.setItem("peaktop-lang",l)}catch(e){}say()}
 $("lb").onclick=()=>setLang(lang=="en"?"ru":"en");
 let saved;try{saved=localStorage.getItem("peaktop-lang")}catch(e){}
 setLang(saved||(navigator.language.startsWith("ru")?"ru":"en"));
-draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!document.hidden)draw()},50);
+draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(seen&&!document.hidden)draw()},50);
 
 fetch("https://api.github.com/repos/PEAKT0P/MD-UV390-firmware/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
 const r=list.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
