@@ -142,7 +142,7 @@ $("feat").innerHTML=[
 ["P25 receive on 10W","Приём P25 на 10W",`Some radios, mine included, could not receive P25. I took part in the fix, thanks to <a href="https://github.com/Trunkmaan">Trunkmaan</a>: <a href="https://github.com/RadioFoundry/RadioFoundry/pull/1747">RadioFoundry #1747</a> (merged).`,`У части раций, включая мою, не работал приём P25. Я участвовал в исправлении, спасибо <a href="https://github.com/Trunkmaan">Trunkmaan</a>: <a href="https://github.com/RadioFoundry/RadioFoundry/pull/1747">RadioFoundry #1747</a> (принят).`]
 ].map(f=>`<div class="c"><h3>${T(f[0],f[1])}</h3><p>${T(f[2],f[3])}</p></div>`).join("");
 const IMG="https://raw.githubusercontent.com/PEAKT0P/PEAKT0P-PEAKTOP-TYT-MD-UV390-PLUS-10W-NO-GPS-P25-FIX/HEAD/img/";
-$("shots").innerHTML=["CSS Wait 1/5s","DCS D245N","CSS Wait 2/5s"].map((c,i)=>`<figure><a href="${IMG+(i+1)}.jpg"><img src="${IMG+(i+1)}.jpg" alt="${c}" loading="lazy"></a><figcaption>${c}</figcaption></figure>`).join("");
+$("shots").innerHTML=[["CSS: ожидание 1/5 с","CSS Wait 1/5s"],["DCS D245N","DCS D245N"],["CSS: ожидание 2/5 с","CSS Wait 2/5s"]].map(([r,c],i)=>`<figure><a href="${IMG+(i+1)}.jpg"><img src="${IMG+(i+1)}.jpg" alt="${c}" loading="lazy"></a><figcaption>${T(c,r)}</figcaption></figure>`).join("");
 
 // Demo: the radio screen, Spectrum and VFO
 const cv=$("cv"),x=cv.getContext("2d");cv.width=480;cv.height=360;x.scale(2,2);
@@ -187,7 +187,7 @@ $("bm").onclick=()=>{vfo=!vfo;heard=0;cur=null;search=false;draw()};
 $("bs").onclick=()=>{if(vfo){search=!search;heard=0}else sq=sq>-110?sq-9:-94;draw()};
 $("bv").onclick=()=>{voice=(voice+1)%3;draw()};
 $("bt").onclick=()=>{turbo=!turbo;draw()};
-function setLang(l){lang=l;document.documentElement.lang=document.documentElement.dataset.l=l;$("lb").textContent=l=="en"?"RU":"EN";try{localStorage.setItem("peaktop-lang",l)}catch(e){}say()}
+function setLang(l){lang=l;document.title="PEAKT0P — "+(l=="ru"?"прошивка для":"firmware for")+" MD-UV380 / MD-UV390 / RT3S";document.documentElement.lang=document.documentElement.dataset.l=l;$("lb").textContent=l=="en"?"RU":"EN";try{localStorage.setItem("peaktop-lang",l)}catch(e){}say()}
 $("lb").onclick=()=>setLang(lang=="en"?"ru":"en");
 let saved;try{saved=localStorage.getItem("peaktop-lang")}catch(e){}
 setLang(saved||(navigator.language.startsWith("ru")?"ru":"en"));
@@ -195,7 +195,7 @@ draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=
 
 fetch("https://api.github.com/repos/PEAKT0P/MD-UV390-firmware/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
 const r=list.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
-$("tag").textContent=`${r.tag_name} · ${r.published_at.slice(0,10)}${r.prerelease?" · pre-release":""}`;
+$("tag").innerHTML=`${r.tag_name.replace(/[<>&]/g,"")} · ${r.published_at.slice(0,10)}${r.prerelease?" · "+T("pre-release","предрелиз"):""}`;
 for(const a of r.assets){const l=document.createElement("a");l.className="btn";l.href=a.browser_download_url;l.textContent=a.name;$("assets").append(l)}
 }).catch(()=>{});
 </script>
