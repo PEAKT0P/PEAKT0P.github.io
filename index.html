@@ -48,6 +48,12 @@ h1{background:linear-gradient(100deg,var(--tx) 40%,var(--am) 50%,var(--tx) 60%) 
 @supports(animation-timeline:view()){.c,ol li,figure{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes up{from{opacity:0;translate:0 30px}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 main>h3{margin:36px 0 14px}
+#assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:0 0 14px}
+#assets>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#assets p{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+#assets span{min-width:48px;color:var(--mu)}
+#assets a{border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-weight:600;text-decoration:none}
+#assets a[href$=".bin"]{background:var(--am);border-color:var(--am);color:#1b1000}
 </style>
 </head>
 <body>
@@ -197,7 +203,26 @@ draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=
 fetch("https://api.github.com/repos/PEAKT0P/MD-UV390-firmware/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
 const r=list.filter(r=>!r.draft&&!r.prerelease).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
 $("tag").innerHTML=`${r.tag_name.replace(/[<>&]/g,"")} · ${r.published_at.slice(0,10)}${r.prerelease?" · "+T("pre-release","предрелиз"):""}`;
-for(const a of r.assets){const l=document.createElement("a");l.className="btn";l.href=a.browser_download_url;l.textContent=a.name;$("assets").append(l)}
+const link=(a,t)=>{const l=document.createElement("a");l.href=a.browser_download_url;l.title=a.name;l.innerHTML=t||"";if(!t)l.textContent=a.name;return l};
+const add=(tag,parent,html="")=>{const e=document.createElement(tag);e.innerHTML=html;parent.append(e);return e};
+const box=$("assets"),fw={},other=[];box.className="";box.innerHTML="";
+for(const a of r.assets){
+  const m=a.name.match(/^rfoundry-mduv380(-10w)?-.*-(clean|debug)\.(bin|json)$/);
+  if(m)((fw[m[1]?"10W":"5W"]??={})[m[2]]??=[]).push(a);else other.push(a);
+}
+for(const [w,title] of [["10W","10W · MD-UV390 Plus"],["5W","5W · RT3S / UV380 / UV390"]]){
+  if(!fw[w])continue;
+  const card=add("div",box,`<b>${title}</b>`);
+  for(const v of ["clean","debug"]){
+    if(!fw[w][v])continue;
+    const row=add("p",card,`<span>${v=="clean"?"Clean":"Debug"}</span>`);
+    fw[w][v].sort((a,b)=>a.name.localeCompare(b.name)).forEach(a=>row.append(link(a,"."+a.name.split(".").pop())));
+  }
+}
+if(other.length){
+  const row=add("p",add("div",box,`<b>${T("Other","Прочее")}</b>`));
+  other.forEach(a=>row.append(link(a,a.name.endsWith(".zip")?T("All in one .zip","Всё в .zip"):"")));
+}
 }).catch(()=>{});
 </script>
 </body>
