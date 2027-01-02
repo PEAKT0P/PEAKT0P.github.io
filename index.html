@@ -195,7 +195,7 @@ setLang(saved||(navigator.language.startsWith("ru")?"ru":"en"));
 draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(seen&&!document.hidden)draw()},50);
 
 fetch("https://api.github.com/repos/PEAKT0P/MD-UV390-firmware/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-const r=list.filter(r=>!r.draft).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
+const r=list.filter(r=>!r.draft&&!r.prerelease).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];if(!r)return;
 $("tag").innerHTML=`${r.tag_name.replace(/[<>&]/g,"")} · ${r.published_at.slice(0,10)}${r.prerelease?" · "+T("pre-release","предрелиз"):""}`;
 for(const a of r.assets){const l=document.createElement("a");l.className="btn";l.href=a.browser_download_url;l.textContent=a.name;$("assets").append(l)}
 }).catch(()=>{});
